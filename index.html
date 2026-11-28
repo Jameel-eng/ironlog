@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>IronLog</title>
+  <meta name="description" content="IronLog — a free, offline gym tracker: log workouts, follow routines, track PRs, body weight and progress.">
+  <meta name="theme-color" content="#0f1115">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="#/home" class="brand"><img src="icon.svg" alt="" width="26" height="26"> IronLog</a>
+    <span id="topbar-extra"></span>
+  </header>
+
+  <main id="view" class="view"></main>
+
+  <div id="restbar" class="restbar hidden" role="status" aria-live="polite">
+    <span class="rest-label">Rest</span>
+    <strong id="rest-time">0:00</strong>
+    <div class="rest-progress"><div id="rest-fill"></div></div>
+    <button data-action="rest-adjust" data-delta="-15" class="chip">−15</button>
+    <button data-action="rest-adjust" data-delta="15" class="chip">+15</button>
+    <button data-action="rest-skip" class="chip">Skip</button>
+  </div>
+
+  <nav class="tabbar" aria-label="Main">
+    <a href="#/home" data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+    <a href="#/train" data-tab="train"><svg viewBox="0 0 24 24"><path d="M2 10h2V7h3v10H4v-3H2zM22 10h-2V7h-3v10h3v-3h2zM7 11h10v2H7z"/></svg><span>Train</span></a>
+    <a href="#/history" data-tab="history"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 1-9 9h2a7 7 0 1 0 2.05-4.95L9 9H3V3l2.64 2.64A8.97 8.97 0 0 1 12 3zm-1 4h2v5l4 2.3-1 1.7-5-3z"/></svg><span>History</span></a>
+    <a href="#/progress" data-tab="progress"><svg viewBox="0 0 24 24"><path d="M3 20h18v2H3zM5 17l4-6 4 3 5-8 2 1.2-6.4 10.2-4-3L6.7 18z"/></svg><span>Progress</span></a>
+    <a href="#/more" data-tab="more"><svg viewBox="0 0 24 24"><path d="M5 10a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm7 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm7 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg><span>More</span></a>
+  </nav>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-action="modal-close"></div>
+    <div class="modal-card" id="modal-card"></div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
